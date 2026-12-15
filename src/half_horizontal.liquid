@@ -1,0 +1,58 @@
+<div class="layout layout--col gap--space-between">
+  {% if has_error or usage_fmt == blank %}
+  <div class="flex flex--col flex--center-x flex--center-y gap stretch">
+    <span class="title title--small">Couldn't reach OpenRouter</span>
+    <span class="label text--center" data-clamp="2">{{ error_message | default: "Check your API key in plugin settings." }}</span>
+  </div>
+  {% else %}
+  <div class="grid">
+    <div class="col--span-4">
+      <div class="item">
+        <div class="meta"></div>
+        <div class="content">
+          <span class="value value--large lg:value--xxlarge value--tnums" data-fit-value="true">${{ usage_fmt }}</span>
+          <span class="label">Spent</span>
+        </div>
+      </div>
+    </div>
+    <div class="col--span-4">
+      <div class="item">
+        <div class="meta"></div>
+        <div class="content">
+          <span class="value value--large lg:value--xxlarge value--tnums" data-fit-value="true">${{ remaining_fmt }}</span>
+          <span class="label">Remaining</span>
+        </div>
+      </div>
+    </div>
+    <div class="col--span-4">
+      <div class="item">
+        <div class="meta"></div>
+        <div class="content">
+          <span class="value value--large lg:value--xxlarge value--tnums" data-fit-value="true">${{ credits_fmt }}</span>
+          <span class="label label--gray 1bit:text--black">Credits</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if has_credits %}
+  <div class="progress-bar stretch-x">
+    <div class="content">
+      <span class="label label--small">{{ used_pct }}% used</span>
+      <span class="label label--small label--gray 1bit:text--black">{{ remaining_pct }}% left</span>
+    </div>
+    <div class="track"><div class="fill" style="width:{{ used_pct }}%"></div></div>
+  </div>
+  {% else %}
+  <div class="flex flex--row flex--between">
+    <span class="label label--small">Pay-as-you-go</span>
+    <span class="label label--small label--gray 1bit:text--black">No prepaid balance</span>
+  </div>
+  {% endif %}
+  {% endif %}
+</div>
+
+<div class="title_bar">
+  <span class="title">Donation to AIpocalypse</span>
+  <span class="instance">{% if fetched_at != blank %}as of {{ fetched_at }}{% else %}{{ trmnl.plugin_settings.instance_name }}{% endif %}</span>
+</div>
