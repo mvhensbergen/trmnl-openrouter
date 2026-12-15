@@ -6,7 +6,7 @@ static_data: ''
 polling_verb: get
 framework_version: 3.4.7
 serverless_language: ''
-refresh_interval_floor: '240'
+refresh_interval_floor: '15'
 polling_url: https://openrouter.ai/api/v1/credits
 polling_headers: 'Authorization: Bearer {{ api_key }}'
 polling_body: ''
@@ -20,6 +20,12 @@ custom_fields:
   description: Create one at openrouter.ai/settings/keys
   placeholder: sk-or-v1-...
   optional: false
+- keyname: doesnt_matter
+  field_type: author_bio
+  name: Openrouter token spent dashboard
+  category: analytics,finance
+  description: Monitor your Openrouter token usage
+  github_url: https://github.com/mvhensbergen/trmnl-openrouter
 name: OpenRouter Spend
 description: ''
 refresh_interval: 240
