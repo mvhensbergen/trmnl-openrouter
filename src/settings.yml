@@ -1,0 +1,25 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: 3.4.7
+serverless_language: ''
+refresh_interval_floor: '240'
+polling_url: https://openrouter.ai/api/v1/credits
+polling_headers: 'Authorization: Bearer {{ api_key }}'
+polling_body: ''
+id: 561253
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
+custom_fields:
+- keyname: api_key
+  field_type: password
+  name: OpenRouter API Key
+  description: Create one at openrouter.ai/settings/keys
+  placeholder: sk-or-v1-...
+  optional: false
+name: OpenRouter Spend
+description: ''
+refresh_interval: 240
