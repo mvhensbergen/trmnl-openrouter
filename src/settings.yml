@@ -27,5 +27,5 @@ custom_fields:
   description: Monitor your Openrouter token usage
   github_url: https://github.com/mvhensbergen/trmnl-openrouter
 name: OpenRouter Spend
-description: ''
+description: Track token spending in OpenRouter
 refresh_interval: 240
